@@ -70,6 +70,20 @@
 - [ ] All work committed with descriptive message
 - [ ] `.claude/HANDOFF.md` updated with next steps and resumption prompt
 - [ ] Push to remote if checkpoint is meaningful
+- [ ] This session's temp folders deleted (see Temporary Files)
+
+## Temporary Files
+
+The disk is shared by every AI account, and release copies left in temp folders have filled it.
+
+- Put scratch work in the session scratchpad, or in one named folder under `/var/tmp`. Do not scatter it.
+- Before finishing, commit and push anything worth keeping, then delete the clones, worktrees, builds and
+  downloads this session made. Remove a worktree with `git worktree remove`, not `rm`.
+- Delete only what this session created. Never clear another session's or account's folder, even an old one.
+- If a temp folder has to stay, say so in the handoff with its path and why. To protect it from the nightly
+  cleanup, put an empty file named `KEEP` in it, or add its path to `/etc/ccc/temp-cleanup.keep`.
+- `ccc-temp-cleanup` runs nightly as a safety net. It removes folders untouched for 7 days when their code is
+  saved, and lists the rest in `/var/log/ccc-temp-cleanup/latest.txt`. Do not rely on it to clean up for you.
 
 ## Credentials and Infrastructure Registry
 

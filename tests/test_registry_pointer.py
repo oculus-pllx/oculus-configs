@@ -24,6 +24,15 @@ class TestRegistryPointer(unittest.TestCase):
                 self.assertIn("/srv/ccc/projects/parallax-eqemu", text)
                 self.assertIn("python3 deploy/sysmap.py rag-load-operations", text)
 
+    def test_codex_and_claude_clean_up_temp_files(self):
+        root = Path(__file__).parents[1]
+        for rel in EQEMU_AI_SOURCES:
+            text = " ".join((root / rel).read_text(encoding="utf-8").split())
+            with self.subTest(source=rel):
+                self.assertIn("## Temporary Files", text)
+                self.assertIn("Delete only what this session created", text)
+                self.assertIn("/etc/ccc/temp-cleanup.keep", text)
+
 
 if __name__ == "__main__":
     unittest.main()
