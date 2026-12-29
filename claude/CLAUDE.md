@@ -72,6 +72,15 @@
 - [ ] Push to remote if checkpoint is meaningful
 - [ ] This session's temp folders deleted (see Temporary Files)
 
+## Where Heavy Work Runs
+
+This workstation is shared by every AI account and has few cores. Read `/etc/ccc/registry/runners.md` before
+starting a big build, a full test suite, an audit, or any job expected to run longer than about 5 minutes.
+
+- Heavy work goes to the runner listed there, not this workstation. Quick, targeted tests may stay local.
+- Match the runner to the app: **Windows apps are built and tested on the Windows runner**, never on Linux.
+- If the runner is busy or you have no access to it, say so and ask. Do not quietly run the job here instead.
+
 ## Temporary Files
 
 The disk is shared by every AI account, and release copies left in temp folders have filled it.
